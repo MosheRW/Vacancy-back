@@ -5,11 +5,11 @@ dotenv.config();
 export const config = {
   port: process.env.PORT || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  jwtSecret: process.env.JWT_SECRET || 'your-secret-key',
-  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
-  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+  jwtSecret: process.env.JWT_SECRET,
+  googleClientId: process.env.GOOGLE_CLIENT_ID,
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
-  databaseUrl: process.env.DATABASE_URL || '',
+  databaseUrl: process.env.DATABASE_URL,
 };
 
 // Validate required environment variables
@@ -21,8 +21,8 @@ export const validateEnv = () => {
   );
 
   if (missing.length > 0) {
-    console.warn(
-      `Warning: Missing environment variables: ${missing.join(', ')}`
+    throw new Error(
+      `Missing required environment variables: ${missing.join(', ')}`
     );
   }
 };

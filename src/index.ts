@@ -1,8 +1,14 @@
 import app from './app';
 import { config, validateEnv } from './config';
+import prisma from './config/prisma';
 
 // Validate environment variables
-validateEnv();
+try {
+  validateEnv();
+} catch (error) {
+  console.error('Environment validation failed:', error);
+  process.exit(1);
+}
 
 // Start server
 const server = app.listen(config.port, () => {
@@ -12,16 +18,25 @@ const server = app.listen(config.port, () => {
 });
 
 // Graceful shutdown
-process.on('SIGTERM', () => {
-  console.log('SIGTERM signal received: closing HTTP server');
-  server.close(() => {
+const gracefulShutdown = async (signal: string) => {
+  console.log(`${signal} signal received: closing HTTP server`);
+  
+  server.close(async () => {
     console.log('HTTP server closed');
+    
+    // Disconnect Prisma client
+    await prisma.$disconnect();
+    console.log('Database connections closed');
+    
+    process.exit(0);
   });
-});
 
-process.on('SIGINT', () => {
-  console.log('SIGINT signal received: closing HTTP server');
-  server.close(() => {
-    console.log('HTTP server closed');
-  });
-});
+  // Force shutdown after 10 seconds
+  setTimeout(() => {
+    console.error('Could not close connections in time, forcefully shutting down');
+    process.exit(1);
+  }, 10000);
+};
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

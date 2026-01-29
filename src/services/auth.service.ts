@@ -32,6 +32,10 @@ export const authService = {
   },
 
   generateJWT(user: { id: string; email: string; name: string; role: string }): string {
+    if (!config.jwtSecret) {
+      throw new Error('JWT_SECRET is not configured');
+    }
+
     return jwt.sign(
       {
         id: user.id,

@@ -66,12 +66,19 @@ export const declarationController = {
         });
       }
 
-      const declaration = await declarationService.createOrUpdate(
-        req.user.id,
-        declarationData
-      );
+      try {
+        const declaration = await declarationService.createOrUpdate(
+          req.user.id,
+          declarationData
+        );
 
-      return res.json(declaration);
+        return res.json(declaration);
+      } catch (serviceError) {
+        if (serviceError instanceof Error && serviceError.message.includes('Invalid date')) {
+          return res.status(400).json({ error: serviceError.message });
+        }
+        throw serviceError;
+      }
     } catch (error) {
       console.error('Create declaration error:', error);
       return res.status(500).json({ error: 'Internal server error' });

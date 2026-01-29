@@ -8,8 +8,8 @@ export const authController = {
     try {
       const { token } = req.body;
 
-      if (!token) {
-        return res.status(400).json({ error: 'Token is required' });
+      if (!token || typeof token !== 'string' || token.trim() === '') {
+        return res.status(400).json({ error: 'Valid token is required' });
       }
 
       const payload = await authService.verifyGoogleToken(token);

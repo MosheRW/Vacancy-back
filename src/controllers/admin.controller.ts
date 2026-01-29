@@ -20,6 +20,16 @@ export const adminController = {
       const { id } = req.params;
       const updateData: UserUpdateInput = req.body;
 
+      // Validate role if provided
+      if (updateData.role && !['ADMIN', 'USER'].includes(updateData.role)) {
+        return res.status(400).json({ error: 'Invalid role. Must be ADMIN or USER' });
+      }
+
+      // Validate keyType if provided
+      if (updateData.keyType && !['NONE', 'DIGITAL', 'PHYSICAL'].includes(updateData.keyType)) {
+        return res.status(400).json({ error: 'Invalid keyType. Must be NONE, DIGITAL, or PHYSICAL' });
+      }
+
       const user = await userService.findById(id);
 
       if (!user) {
@@ -38,6 +48,11 @@ export const adminController = {
   async deleteUser(req: AuthRequest, res: Response) {
     try {
       const { id } = req.params;
+
+      // Prevent self-deletion
+      if (req.user && req.user.id === id) {
+        return res.status(400).json({ error: 'Cannot delete your own account' });
+      }
 
       const user = await userService.findById(id);
 

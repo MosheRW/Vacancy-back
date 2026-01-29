@@ -18,11 +18,17 @@ export const authMiddleware = (
 
     const token = authHeader.substring(7);
 
+    if (!config.jwtSecret) {
+      res.status(500).json({ error: 'Server configuration error' });
+      return;
+    }
+
     const decoded = jwt.verify(token, config.jwtSecret) as AuthUser;
 
     req.user = decoded;
     next();
   } catch (error) {
     res.status(401).json({ error: 'Invalid or expired token' });
+    return;
   }
 };

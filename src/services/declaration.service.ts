@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import prisma from '../config/prisma';
 import { DeclarationInput } from '../types';
-
-const prisma = new PrismaClient();
 
 export const declarationService = {
   async getWeekDeclarations(startDate: Date, endDate: Date) {
@@ -33,7 +31,19 @@ export const declarationService = {
   },
 
   async createOrUpdate(userId: string, data: DeclarationInput) {
+    // Validate date format
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+    if (!dateRegex.test(data.date)) {
+      throw new Error('Invalid date format. Expected YYYY-MM-DD');
+    }
+
     const date = new Date(data.date);
+    
+    // Check if date is valid
+    if (isNaN(date.getTime())) {
+      throw new Error('Invalid date value');
+    }
+
     date.setHours(0, 0, 0, 0);
 
     return prisma.declaration.upsert({

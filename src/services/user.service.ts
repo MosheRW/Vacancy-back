@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import prisma from '../config/prisma';
 import { UserUpdateInput } from '../types';
-
-const prisma = new PrismaClient();
 
 export const userService = {
   async findByEmail(email: string) {
