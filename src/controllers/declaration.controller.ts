@@ -3,7 +3,7 @@ import { AuthRequest, DeclarationInput } from '../types';
 import { declarationService } from '../services/declaration.service';
 
 export const declarationController = {
-  async getWeekDeclarations(req: AuthRequest, res: Response) {
+  async getWeekDeclarations(_req: AuthRequest, res: Response) {
     try {
       const today = new Date();
       const dayOfWeek = today.getDay();

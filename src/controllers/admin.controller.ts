@@ -4,7 +4,7 @@ import { userService } from '../services/user.service';
 import { declarationService } from '../services/declaration.service';
 
 export const adminController = {
-  async getUsers(req: AuthRequest, res: Response) {
+  async getUsers(_req: AuthRequest, res: Response) {
     try {
       const users = await userService.findAll();
 
@@ -54,7 +54,7 @@ export const adminController = {
     }
   },
 
-  async getPresenceData(req: AuthRequest, res: Response) {
+  async getPresenceData(_req: AuthRequest, res: Response) {
     try {
       const today = new Date();
       const fourWeeksAgo = new Date(today);

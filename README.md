@@ -11,14 +11,14 @@ A complete backend API for managing office attendance and vacancy tracking with 
 - 📊 Presence analytics (last 4 weeks data)
 - 🛡️ Protected routes with middleware
 - 📦 PostgreSQL database with Prisma ORM
-- 🏗️ Multi-file Prisma schema setup
+- 🏗️ Clean architecture with services, controllers, and routes
 
 ## Tech Stack
 
 - **Node.js** with **TypeScript**
 - **Express.js** - Web framework
 - **PostgreSQL** - Database
-- **Prisma** - ORM with multi-file schema
+- **Prisma** - ORM
 - **Google OAuth** - Authentication
 - **JWT** - Token-based authorization
 
@@ -201,10 +201,7 @@ src/
     └── index.ts          # TypeScript type definitions
 
 prisma/
-├── schema.prisma         # Main schema file
-└── schema/
-    ├── user.prisma       # User model
-    └── declaration.prisma # Declaration model
+└── schema.prisma         # Complete database schema
 ```
 
 ## Scripts
