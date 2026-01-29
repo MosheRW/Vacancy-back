@@ -222,6 +222,19 @@ prisma/
 - Protected routes with middleware
 - CORS configuration
 - Input validation
+- Secure environment variable handling
+- Graceful shutdown with connection cleanup
+- Admin self-deletion prevention
+
+### Security Recommendations for Production
+
+1. **Rate Limiting**: Add rate limiting middleware (e.g., `express-rate-limit`) to prevent brute-force attacks on authentication endpoints
+2. **HTTPS**: Always use HTTPS in production
+3. **Environment Variables**: Never commit `.env` files
+4. **Database**: Use strong passwords and restrict database access
+5. **CORS**: Configure CORS with specific allowed origins
+6. **Input Validation**: Consider using a validation library like Zod or Joi for comprehensive input validation
+7. **Monitoring**: Add logging and monitoring for security events
 
 ## Error Handling
 
