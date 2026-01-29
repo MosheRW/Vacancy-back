@@ -1,0 +1,23 @@
+enum Role {
+  ADMIN
+  USER
+}
+
+enum KeyType {
+  NONE
+  DIGITAL
+  PHYSICAL
+}
+
+model User {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  name          String
+  role          Role          @default(USER)
+  keyType       KeyType       @default(NONE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  declarations  Declaration[]
+
+  @@map("users")
+}
